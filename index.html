@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #ffe6ec, #fff);
+  color: #333;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section { padding: 60px 20px; }
+
+h1, h2 { color: #d6336c; }
+
+p {
+  max-width: 700px;
+  margin: 15px auto;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  animation: float 6s infinite ease-in;
+  opacity: 0.6;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.gallery img {
+  width: 160px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Proposal */
+.proposal {
+  background: #fff0f5;
+  border-radius: 20px;
+  padding: 50px 20px;
+  margin: 40px 10px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+  background: #ff4d6d;
+  color: white;
+  transition: 0.3s;
+}
+button:hover { transform: scale(1.05); }
+
+#noBtn { background: #ffb3c6; }
+
+/* YES SCREEN */
+#yesScreen {
+  display: none;
+  min-height: 100vh;
+  padding: 90px 20px;
+  background: radial-gradient(circle at top, #fff7cc, #fff);
+  animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#yesScreen h1 {
+  font-size: 44px;
+  color: #ff9800;
+  margin-bottom: 30px;
+}
+
+/* Message boxes */
+.message-boxes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 520px;
+  margin: 0 auto 30px;
+}
+
+.message-box {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 18px 22px;
+  font-size: 18px;
+  color: #d6336c;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  opacity: 0;
+  animation: cardIn 1s ease forwards;
+}
+
+.message-box:nth-child(1) { animation-delay: 0.6s; }
+.message-box:nth-child(2) { animation-delay: 1.4s; }
+.message-box:nth-child(3) { animation-delay: 2.2s; }
+
+@keyframes cardIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Slideshow */
+.slideshow img {
+  width: 220px;
+  height: 280px;
+  border-radius: 20px;
+  display: none;
+  margin: 20px auto;
+}
+
+/* Sunflower & heart rain */
+.fall {
+  position: fixed;
+  top: -40px;
+  font-size: 32px;
+  animation: fall 5s linear infinite;
+  z-index: 999;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Fireworks */
+.firework {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: boom 1.2s ease-out forwards;
+}
+@keyframes boom {
+  to {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<30;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*22)+"px";
+  h.style.animationDelay=Math.random()*6+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<section>
+<h1>Hey Love ❤️</h1>
+<p>I made this just for you… because you matter more than you know.</p>
+</section>
+
+<section>
+<h2>This is us 🫶</h2>
+<div class="gallery">
+<img src="us1.jpg">
+<img src="us2.jpg">
+<img src="us3.jpg">
+</div>
+</section>
+
+<section class="proposal" id="proposalSection">
+<h1>Will you marry me? 💍</h1>
+<button id="yesBtn">YES ❤️</button>
+<button id="noBtn">NO 💔</button>
+</section>
+
+<!-- YES SCREEN -->
+<div id="yesScreen">
+<h1>I know baby 🌻</h1>
+
+<div class="message-boxes">
+  <div class="message-box">I choose you — every day, in every way.</div>
+  <div class="message-box">You are my peace, my home, my forever.</div>
+  <div class="message-box">With you, forever doesn’t feel scary… it feels right.</div>
+</div>
+
+<img src="sunflower-bouquet.png" width="260">
+
+<div class="slideshow">
+  <img src="us1.jpg" class="slide">
+  <img src="us2.jpg" class="slide">
+  <img src="us3.jpg" class="slide">
+</div>
+</div>
+
+<audio id="music" src="love.mp3" loop></audio>
+
+<script>
+/* Page lock */
+history.pushState(null,null,location.href);
+window.onpopstate=()=>history.go(1);
+
+/* NO button escape */
+noBtn.onmouseenter=()=>{
+  noBtn.style.transform=`translate(${Math.random()*320-160}px,${Math.random()*220-110}px)`;
+};
+
+/* YES BUTTON */
+yesBtn.onclick=()=>{
+  proposalSection.style.display="none";
+  yesScreen.style.display="block";
+  music.play();
+
+  if(document.documentElement.requestFullscreen)
+    document.documentElement.requestFullscreen();
+
+  startRain("🌻",320);
+  startRain("❤️",520);
+  fireworks();
+  slideshow();
+};
+
+/* Rain */
+function startRain(symbol,delay){
+  setInterval(()=>{
+    const e=document.createElement("div");
+    e.className="fall";
+    e.innerText=symbol;
+    e.style.left=Math.random()*100+"vw";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),5000);
+  },delay);
+}
+
+/* Fireworks */
+function fireworks(){
+  for(let i=0;i<80;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.left="50vw";
+    f.style.top="40vh";
+    f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    f.style.setProperty("--x",(Math.random()*400-200)+"px");
+    f.style.setProperty("--y",(Math.random()*400-200)+"px");
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1200);
+  }
+}
+
+/* Slideshow */
+function slideshow(){
+  const slides=document.querySelectorAll(".slide");
+  let i=0;
+  slides[i].style.display="block";
+  setInterval(()=>{
+    slides[i].style.display="none";
+    i=(i+1)%slides.length;
+    slides[i].style.display="block";
+  },2200);
+}
+</script>
+
+</body>
+</html>
